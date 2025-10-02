@@ -1,0 +1,607 @@
+@import "base";
+
+:root {
+  --container-padding-horizontal: 13%;
+  --footer-padding-horizontal: 10%;
+
+
+  @media (max-width: 768px) {
+    --container-padding-horizontal: 6%;
+    --footer-padding-horizontal: 6%;
+  }
+
+  @media (max-width: 426px) {
+    --container-padding-horizontal: 15px;
+    --footer-padding-horizontal: 15px;
+  }
+}
+
+.container {
+  padding-inline: var(--container-padding-horizontal);
+}
+
+
+/* Easy reset to reset browsers to defaults. This is in addition to moderm-normalize*/
+* {
+  margin: 0;
+  padding: 0;
+
+  /* Set font here */
+  font-family: 'Inter', sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+figure,
+p,
+ol,
+ul {
+  margin: 0;
+}
+
+/* Reset numbering and indentation for lists */
+ol[role="list"],
+ul[role="list"] {
+  list-style: none;
+  padding-inline: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+img {
+  display: block;
+  max-inline-size: 100%;
+}
+
+/* End of Easy reset */
+
+html {
+  scroll-behavior: smooth; // for smooth scrolling when clicking on anchor links
+}
+
+
+.container {
+  margin: 0 auto;
+  padding-inline: var(--container-padding-horizontal);
+}
+
+.section-title-wrapper {
+  width: auto;
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.section-title {
+  position: relative; // for the pseudo-element
+  display: table; // so that the line does not stretch
+  margin: 0 auto;
+  font-weight: 400;
+  font-size: 40px;
+  color: $dark-color;
+
+  @media (max-width: 768px) {
+    font-size: 36px;
+  }
+
+  @media (max-width: 426px) {
+    font-size: 24px;
+  }
+
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 75px;
+    height: 2px;
+    background: #000;
+  }
+}
+
+.header {
+  position: relative;
+  height: 100vh;
+  padding-top: 75px;
+  background: url('../img/firstScrinBG.jpg') center center / cover no-repeat;
+
+  @media (max-width: 768px) {
+    background: url('../img/firstScrinBG_tabl.jpg') center center / cover no-repeat;
+  }
+
+  @media (max-width: 426px) {
+    background: url('../img/firstScrinBG_mob.jpg') center center / cover no-repeat;
+    padding-top: 50px;
+  }
+
+  h1 {
+    font-weight: 400;
+    font-size: 60px;
+    text-transform: uppercase;
+    color: $lite-color;
+
+    @media (max-width: 768px) {
+      font-size: 48px;
+    }
+
+    @media (max-width: 426px) {
+      font-size: 26px;
+    }
+  }
+
+  .header__text {
+    margin-top: 124px;
+    font-weight: 100;
+    font-size: 32px;
+    color: $lite-color;
+
+    @media (max-width: 768px) {
+      margin-top: 80px;
+    }
+
+    @media (max-width: 426px) {
+      font-size: 16px;
+      margin-top: 30px;
+    }
+  }
+
+  .header__location {
+    position: relative; // for the pseudo-element
+    margin-top: 100px;
+    font-weight: 100;
+    font-size: 16px;
+    color: $lite-color;
+
+    @media (max-width: 768px) {
+      margin-top: 80px;
+    }
+
+    @media (max-width: 426px) {
+      position: absolute;
+      bottom: 30px;
+      font-size: 15px;
+    }
+
+    a {
+      color: $lite-color;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: -45px;
+      bottom: 25px;
+      display: inline-block;
+      width: 40px;
+      height: 49px;
+      background: url('../icons/arrow.svg') center center / contain no-repeat;
+
+      @media (max-width: 768px) {
+        left: -35px;
+        bottom: 20px;
+        width: 30px;
+        height: 37px;
+      }
+
+      @media (max-width: 426px) {
+        content: none; // убираем сам псевдоэлемент
+      }
+    }
+  }
+
+  .header__keywords {
+    position: absolute;
+    bottom: 0;
+    padding: 0 20%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #000;
+    width: 100%;
+    height: 20px;
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+    background: linear-gradient(180deg,
+        rgba(255, 255, 255, 0.04) 0%,
+        rgba(255, 255, 255, 0.12) 50%,
+        rgba(255, 255, 255, 0.2) 100%);
+
+    @media (max-width: 1024px) {
+      padding: 0 5%;
+    }
+  }
+
+  .header__item {
+    font-weight: 100;
+    font-size: 10px;
+    color: $lite-color;
+  }
+
+  .no__tabl {
+    @media (max-width: 768px) {
+      display: none;
+    }
+  }
+
+  .no__mob {
+    @media (max-width: 426px) {
+      display: none;
+    }
+  }
+}
+
+.btn {
+  width: 160px;
+  min-height: 38px;
+  font-weight: 100;
+  font-size: 16px;
+  color: $lite-color;
+  padding: 3px 8px;
+  margin-top: 20px;
+  background-color: transparent;
+  border: $lite-color 1px solid;
+  cursor: pointer;
+  transition: 300ms ease;
+
+  @media (max-width: 426px) {
+    width: 120px;
+    min-height: 30px;
+    font-size: 14px;
+    padding: 3px 5px;
+  }
+
+  a {
+    text-decoration: none;
+    color: $lite-color;
+  }
+
+  &:hover {
+    font-weight: 500;
+    box-shadow: 5px 5px 10px 0 rgba(255, 255, 255, 0.62);
+    transition: all 300ms ease-out;
+  }
+}
+
+main {
+  background-color: $lite-color;
+}
+
+.about {
+  padding: 80px 0 0 0;
+  color: $dark-color;
+
+  @media (max-width: 426px) {
+    padding: 50px 0 0 0;
+  }
+
+  h3 {
+    font-style: italic;
+    font-weight: 400;
+    font-size: 12px;
+  }
+
+  .about__txt {
+    width: 75%;
+    margin-top: 20px;
+    font-weight: 400;
+    font-size: 40px;
+
+    @media (max-width: 768px) {
+      width: 100%;
+      font-size: 24px;
+    }
+
+    @media (max-width: 426px) {
+      font-size: 16px;
+    }
+
+    span {
+      color: #a5a5a5;
+    }
+  }
+
+  .about__wrapper {
+    margin-top: 80px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 20px;
+
+    @media (max-width: 768px) {
+      margin-top: 40px;
+      flex-direction: column;
+      gap: 40px;
+    }
+  }
+
+  .column {
+    // divide space equally between columns
+    flex: 1;
+  }
+
+  .about__services {
+    position: relative; // for the pseudo-element
+    font-weight: 400;
+    font-size: 16px;
+
+    @media (max-width: 426px) {
+      font-size: 12px;
+    }
+
+    h4 {
+      padding-bottom: 10px;
+      font-style: italic;
+    }
+
+    li {
+      margin-top: 10px;
+      font-weight: 400;
+
+      @media (max-width: 426px) {
+        font-size: 14px;
+      }
+    }
+
+    .photo::before {
+      content: "";
+      position: absolute;
+      left: -30px;
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      background: url('../icons/camera.svg') center center / contain no-repeat;
+    }
+
+    .edit::before {
+      content: "";
+      position: absolute;
+      left: -30px;
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      background: url('../icons/edit.svg') center center / contain no-repeat;
+    }
+  }
+
+  .about__services-txt {
+    font-weight: 400;
+    font-size: 20px;
+    letter-spacing: 0.04em;
+
+    @media (max-width: 426px) {
+      font-size: 12px;
+    }
+  }
+}
+
+.portfolio {
+  padding: 80px 0 0 0;
+  color: $dark-color;
+
+  @media (max-width: 768px) {
+    padding: 50px 0 0 0;
+  }
+
+  .portfolio-grid {
+    display: grid;
+    padding: 50px 0 0 0;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 50px 30px;
+
+    @media (max-width: 768px) {
+      padding: 40px 0 0 0;
+      gap: 30px 20px;
+    }
+
+    @media (max-width: 426px) {
+      grid-template-columns: 1fr;
+    }
+
+    img {
+      width: 100%;
+      object-fit: cover; // заполняет блок без искажений
+      border: 1px solid #000;
+      box-shadow: 5px 5px 10px 0 rgba(0, 0, 0, 0.25);
+    }
+  }
+}
+
+.inspiration {
+  padding: 80px 0 0 0;
+
+  @media (max-width: 768px) {
+    padding: 50px 0 0 0;
+  }
+
+  &-grid {
+    display: grid;
+    padding: 50px 0 0 0;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 30px;
+
+    @media (max-width: 768px) {
+      padding: 40px 0 0 0;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 30px 20px;
+    }
+
+    @media (max-width: 426px) {
+      grid-template-columns: 1fr;
+      gap: 20px 0;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; // заполняет блок без искажений
+      box-shadow: 5px 5px 10px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    #tenement {
+      grid-row: 1/3;
+      grid-column: 4;
+
+      @media (max-width: 768px) {
+        grid-row: 2/4;
+        grid-column: 2;
+      }
+
+      @media (max-width: 426px) {
+        grid-column: auto;
+        grid-row: auto;
+      }
+
+    }
+
+    #sky {
+      grid-row: 2;
+      grid-column: 2/4;
+
+      @media (max-width: 768px) {
+        grid-row: 4;
+        grid-column: 1/3;
+      }
+
+      @media (max-width: 426px) {
+        grid-column: auto;
+        grid-row: auto;
+      }
+    }
+  }
+}
+
+.customers {
+  padding: 80px 0 100px 0;
+
+  @media (max-width: 768px) {
+    padding: 50px 0 50px 0;
+  }
+
+  &-grid {
+    display: grid;
+    padding: 50px 0 0 0;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+
+    @media (max-width: 768px) {
+      padding: 40px 0 0 0;
+    }
+
+    @media (max-width: 426px) {
+      padding: 30px 0 0 0;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px 36px;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; // заполняет блок картинкой без искажений
+      box-shadow: 7px 7px 12px 0 rgba(0, 0, 0, 0.25);
+    }
+  }
+}
+
+footer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 200px;
+  padding-inline: var(--footer-padding-horizontal);
+  background: #000;
+  font-weight: 400;
+  font-size: 20px;
+  color: $lite-color;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    padding-top: 30px;
+    padding-bottom: 40px;
+    gap: 30px;
+    align-items: start;
+    font-size: 16px;
+  }
+
+  @media (max-width: 426px) {
+    align-items: center;
+
+    // меняем порядок
+    address {
+      order: 2;
+    }
+
+    a[href^="tel"] {
+      order: 1;
+    }
+  }
+
+  .footer__social {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 30px;
+
+    a {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 1px solid $lite-color;
+      width: 32px;
+      height: 32px;
+
+      img {
+        width: 22px;
+        height: 22px;
+      }
+    }
+  }
+
+  a {
+    font-weight: 400;
+    font-size: 20px;
+    color: $lite-color;
+
+    @media (max-width: 768px) {
+      font-size: 16px;
+    }
+  }
+
+  a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
